@@ -436,7 +436,10 @@ export default function Simulator() {
                         {trail(nodes, w.folder).map((n, k, arr) => (
                           <React.Fragment key={n.id}>
                             <button
-                              onClick={() => setWins((ws) => ws.map((x) => (x.id === w.id ? { ...x, folder: n.id } : x)))}
+                              onClick={() => {
+                                if (n.id === 'documents') flag('visitedDocuments')
+                                setWins((ws) => ws.map((x) => (x.id === w.id ? { ...x, folder: n.id } : x)))
+                              }}
                               className="truncate hover:text-primary-600"
                             >
                               {n.name === 'Desktop' ? t('sim.desktop') : n.name}
@@ -490,7 +493,12 @@ export default function Simulator() {
                                 if (n.kind === 'folder' && dragId) moveNode(dragId, n.id)
                                 setDragId(null)
                               }}
-                              onDoubleClick={() => (n.kind === 'folder' ? setWins((ws) => ws.map((x) => (x.id === w.id ? { ...x, folder: n.id } : x))) : openWin('notes', { fileId: n.id }))}
+                              onDoubleClick={() => {
+                                if (n.kind === 'folder') {
+                                  if (n.id === 'documents') flag('visitedDocuments')
+                                  setWins((ws) => ws.map((x) => (x.id === w.id ? { ...x, folder: n.id } : x)))
+                                } else openWin('notes', { fileId: n.id })
+                              }}
                               onClick={(e) => {
                                 e.stopPropagation()
                                 setSelected(n.id)
@@ -691,7 +699,6 @@ export default function Simulator() {
                     onClick={() => {
                       if (app.kind === 'notes') openWin('notes', { fileId: 'notes-txt' })
                       else openWin(app.kind)
-                      if (app.kind === 'explorer') flag('visitedDocuments')
                       setStartOpen(false)
                     }}
                     className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[11.5px] font-semibold hover:bg-primary-50 dark:hover:bg-primary-900/30"
