@@ -384,6 +384,10 @@ const D: Record<string, [string, string]> = {
   'install.later': ['لاحقًا', 'Later'],
   'install.done': ['التطبيق مثبّت', 'App installed'],
 
+  'tier.bronze': ['برونزي', 'Bronze'],
+  'tier.silver': ['فضي', 'Silver'],
+  'tier.gold': ['ذهبي', 'Gold'],
+
   'toast.xp': ['+نقطة خبرة', 'XP earned'],
   'toast.achievement': ['إنجاز جديد', 'Achievement unlocked'],
   'toast.pathBonus': ['مكافأة إتمام مسار: ١٠٠ نقطة', 'Path completion bonus: 100 XP'],
@@ -405,6 +409,14 @@ export function useLang() {
   const L = (value: L10n | undefined) => (value ? value[lang] : '')
   const A = (value: { ar: string[]; en: string[] } | undefined) => (value ? value[lang] : [])
   return { lang, t, L, A }
+}
+
+export function hoursLabel(h: number, lang: Lang) {
+  if (lang === 'en') return h === 1 ? 'hour' : 'hours'
+  if (h === 1) return 'ساعة'
+  if (h === 2) return 'ساعتان'
+  if (h >= 3 && h <= 10) return 'ساعات'
+  return 'ساعة'
 }
 
 export const LEVELS = [0, 100, 250, 450, 700, 1000, 1400]

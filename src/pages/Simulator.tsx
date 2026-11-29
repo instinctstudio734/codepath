@@ -349,7 +349,7 @@ export default function Simulator() {
           >
             {/* desktop icons */}
             <div className="absolute inset-0 content-start p-3">
-              <div className="grid w-[76px] grid-flow-col grid-rows-4 gap-1">
+              <div className="grid grid-flow-col grid-rows-4 gap-1">
                 {desktopKids.map((n) => (
                   <button
                     key={n.id}

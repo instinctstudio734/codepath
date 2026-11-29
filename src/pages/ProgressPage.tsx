@@ -23,7 +23,7 @@ export default function ProgressPage() {
       const d = new Date(now)
       d.setDate(now.getDate() - i)
       const k = dayKey(d)
-      out.push({ label: labels[(d.getDay() + 1) % 7] ?? '', value: s.activity[k] ?? 0, isToday: i === 0 })
+      out.push({ label: labels[d.getDay()] ?? '', value: s.activity[k] ?? 0, isToday: i === 0 })
     }
     return out
     // eslint-disable-next-line react-hooks/exhaustive-deps

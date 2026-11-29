@@ -46,7 +46,7 @@ export default function Achievements() {
                   </div>
                   <p className="mt-0.5 text-[11.5px] leading-relaxed cp-muted">{L(a.description)}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <Badge tone={a.tier === 'gold' ? 'warning' : a.tier === 'silver' ? 'neutral' : 'accent'}>{a.tier}</Badge>
+                    <Badge tone={a.tier === 'gold' ? 'warning' : a.tier === 'silver' ? 'neutral' : 'accent'}>{t('tier.' + a.tier)}</Badge>
                     {!on && <span className="text-[10.5px] cp-muted">{t('ach.lockedHint')}: {L(a.hint)}</span>}
                   </div>
                 </div>

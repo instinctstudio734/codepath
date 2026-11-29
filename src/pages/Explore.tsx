@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { useLang } from '../lib/i18n'
+import { useLang, hoursLabel } from '../lib/i18n'
 import { useStore, completedInPath } from '../lib/store'
 import { PATHS } from '../data/paths'
 import { lessonsOfPath } from '../data/lessons'
@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon'
 import { Link } from '../lib/router'
 
 export default function Explore() {
-  const { t, L } = useLang()
+  const { t, L, lang } = useLang()
   const { s } = useStore()
   const [q, setQ] = useState('')
   const [level, setLevel] = useState('all')
@@ -84,7 +84,7 @@ export default function Explore() {
                     </Badge>
                     <Badge tone="neutral">
                       <Icon name="clock" className="h-3 w-3" />
-                      {p.hours} {t('common.minutes') === 'min' ? 'h' : 'ساعة'}
+                      {p.hours} {hoursLabel(p.hours, lang)}
                     </Badge>
                     <Badge tone={p.level === 'beginner' ? 'success' : p.level === 'easy' ? 'accent' : 'warning'}>{t('level.' + p.level)}</Badge>
                   </div>

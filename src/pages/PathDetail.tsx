@@ -1,5 +1,5 @@
 import React from 'react'
-import { useLang } from '../lib/i18n'
+import { useLang, hoursLabel } from '../lib/i18n'
 import { useStore, completedInPath } from '../lib/store'
 import { PATH_BY_ID } from '../data/paths'
 import { LESSON_BY_ID } from '../data/lessons'
@@ -10,7 +10,7 @@ import { Link, navigate } from '../lib/router'
 import { EmptyState } from '../components/ui'
 
 export default function PathDetail({ id }: { id: string }) {
-  const { t, L, A } = useLang()
+  const { t, L, A, lang } = useLang()
   const { s } = useStore()
   const path = PATH_BY_ID[id]
 
@@ -64,7 +64,7 @@ export default function PathDetail({ id }: { id: string }) {
             </span>
             <span className="inline-flex items-center gap-1">
               <Icon name="clock" className="h-4 w-4" />
-              {path.hours} {t('path.estTime')}
+              {path.hours} {hoursLabel(path.hours, lang)} · {t('path.estTime')}
             </span>
           </div>
         </div>
