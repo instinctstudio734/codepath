@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cp-primary: #159A83;
+  --cp-secondary: #20B99A;
+  --cp-accent: #3B82F6;
+  --cp-bg: #F7F9FC;
+  --cp-surface: #FFFFFF;
+  --cp-text: #172033;
+  --cp-muted: #64748B;
+  --cp-border: #E5EAF1;
+  --cp-success: #22C55E;
+  --cp-warning: #F59E0B;
+  --cp-radius: 16px;
+  --cp-font-scale: 1;
+}
+
+html.dark {
+  --cp-bg: #0F1720;
+  --cp-surface: #16202B;
+  --cp-text: #E8EEF5;
+  --cp-muted: #9AA9BA;
+  --cp-border: #24303D;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: Inter, Cairo, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-size: calc(16px * var(--cp-font-scale));
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+html[lang="ar"] body { font-family: Cairo, Tajawal, system-ui, Tahoma, sans-serif; }
+
+* { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; border-radius: 8px; }
+
+html.reduce-motion * { animation: none !important; transition: none !important; }
+
+.cp-surface { background: var(--cp-surface); border: 1px solid var(--cp-border); }
+.cp-muted { color: var(--cp-muted); }
+.cp-border { border-color: var(--cp-border); }
+
+/* markdown-lite content */
+.cp-prose p { margin: 0 0 0.85em; }
+.cp-prose ul, .cp-prose ol { margin: 0 0 0.9em; padding-inline-start: 1.35em; }
+.cp-prose li { margin-bottom: 0.35em; }
+.cp-prose strong { font-weight: 700; color: var(--cp-text); }
+.cp-prose code { background: rgba(21,154,131,.09); color: #0E6255; padding: .12em .38em; border-radius: 6px; font-size: .92em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+html.dark .cp-prose code { color: #7FE3CD; background: rgba(32,185,154,.14); }
+.cp-prose h4 { font-weight: 700; margin: 1.1em 0 .5em; font-size: 1.02em; }
+
+pre.cp-code { direction: ltr; text-align: left; background: #0F1B26; color: #E6F1EE; border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.6; }
+
+.cp-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.cp-scroll::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 8px; }
+
+.cp-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(21,154,131,.16) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+textarea.cp-editor { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; text-align: left; tab-size: 2; }
+
+.cp-desktop { background: linear-gradient(160deg, #0F4C5C 0%, #159A83 55%, #20B99A 100%); }
